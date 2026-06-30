@@ -1,0 +1,70 @@
+/* css/variables.css */
+
+:root {
+  /* Color Palette - Light Mode (Default) */
+  --color-primary: #F5E6D3;      /* Soft Cream */
+  --color-secondary: #E8D5C4;    /* Warm Sand */
+  --color-rose: #D4A5A5;         /* Dusty Rose */
+  --color-mint: #B8D8D8;         /* Soft Mint */
+  --color-lavender: #F5D4E6;     /* Pale Lavender */
+  --color-text-primary: #4A4A4A; /* Charcoal */
+  --color-text-light: #8A8A8A;   /* Soft Gray */
+  --color-bg: #FAFAF8;           /* Almost White */
+  --color-bg-offset: #FFFFFF;    /* Pure White */
+  --color-border: #E8E8E6;       /* Light Gray-Sand */
+  --color-success: #A8D5BA;      /* Soft Green */
+  --color-error: #D8A5A5;        /* Soft Red */
+
+  /* Spacing System */
+  --spacing-xs: 8px;
+  --spacing-sm: 16px;
+  --spacing-md: 24px;
+  --spacing-lg: 32px;
+  --spacing-xl: 48px;
+  --spacing-xxl: 64px;
+
+  /* Borders & Radius */
+  --border-radius: 8px;
+  --border-radius-lg: 16px;
+  --border-radius-round: 50%;
+
+  /* Typography */
+  --font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-weight-regular: 400;
+  --font-weight-medium: 500;
+  --font-weight-bold: 600;
+
+  /* Shadows & Effects */
+  --shadow-sm: 0 2px 8px rgba(74, 74, 74, 0.04);
+  --shadow-md: 0 4px 20px rgba(74, 74, 74, 0.06);
+  --shadow-lg: 0 10px 30px rgba(74, 74, 74, 0.08);
+  --glass-bg: rgba(250, 250, 248, 0.75);
+  --glass-border: rgba(232, 232, 230, 0.5);
+
+  /* Transitions */
+  --transition-fast: 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+  --transition-normal: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  --transition-slow: 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Dark Mode Theme Overrides */
+[data-theme="dark"] {
+  --color-primary: #2C2A29;      /* Deep Warm Charcoal */
+  --color-secondary: #3E3A37;    /* Dark Sand / Taupe */
+  --color-rose: #B28383;         /* Muted Rose */
+  --color-mint: #7A9C9C;         /* Muted Mint */
+  --color-lavender: #A38396;     /* Muted Lavender */
+  --color-text-primary: #FAFAF8; /* Almost White */
+  --color-text-light: #B2B2B2;   /* Soft Gray */
+  --color-bg: #1A1817;           /* Deep Matte Charcoal */
+  --color-bg-offset: #22201F;    /* Slightly lighter dark background */
+  --color-border: #3A3735;       /* Dark Border */
+  --color-success: #88BFA0;      /* Muted Green */
+  --color-error: #C28B8B;        /* Muted Red */
+
+  --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.2);
+  --shadow-md: 0 4px 20px rgba(0, 0, 0, 0.3);
+  --shadow-lg: 0 10px 30px rgba(0, 0, 0, 0.4);
+  --glass-bg: rgba(26, 24, 23, 0.75);
+  --glass-border: rgba(58, 55, 53, 0.5);
+}

@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="AURA Minimal - Curated pastel and light aesthetic dropshipping store. Ethically sourced, aesthetically perfect products delivered right to you.">
+  <title>AURA Minimal | Premium Curated Pastel Store</title>
+  
+  <!-- CSS Stylesheets -->
+  <link rel="stylesheet" href="css/variables.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/home.css">
+  <link rel="stylesheet" href="css/product.css">
+</head>
+<body>
+
+  <!-- FIXED GLASSMORPHIC HEADER -->
+  <header class="header" id="main-header">
+    <div class="nav-container">
+      <!-- Left: Logo -->
+      <a href="index.html" class="logo spa-link" id="logo-brand">AURA</a>
+
+      <!-- Center: Nav links (Desktop) -->
+      <nav aria-label="Main Navigation">
+        <ul class="nav-links">
+          <li><a href="index.html" class="nav-link active spa-link">Home</a></li>
+          <li><a href="index.html?category=all" class="nav-link spa-link">Shop</a></li>
+          <li><a href="#about" class="nav-link">About</a></li>
+          <li><a href="#newsletter" class="nav-link">Contact</a></li>
+        </ul>
+      </nav>
+
+      <!-- Right: Action Buttons -->
+      <div class="header-actions">
+        <!-- Expandable Search Bar -->
+        <div class="search-container" id="search-container">
+          <button class="action-btn search-icon-btn" id="search-btn" aria-label="Toggle Search">
+            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="11" cy="11" r="8"></circle>
+              <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+            </svg>
+          </button>
+          <input type="search" id="search-input" class="search-input" placeholder="Search curated products..." aria-label="Search">
+        </div>
+
+        <!-- Light/Dark Mode Switcher -->
+        <button class="action-btn" id="theme-toggle" aria-label="Toggle Theme">
+          <!-- Dynamically updated by JS -->
+          <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+        </button>
+
+        <!-- Wishlist Icon Badge -->
+        <button class="action-btn" id="wishlist-trigger" aria-label="Open Wishlist" onclick="UI.showToast('Wishlist feature: liked items are marked on product cards.', 'default')">
+          <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
+          </svg>
+          <span class="badge-count wishlist-badge" style="display: none;">0</span>
+        </button>
+
+        <!-- Cart Icon Badge -->
+        <button class="action-btn" id="cart-trigger" aria-label="Open Shopping Cart">
+          <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="9" cy="21" r="1"></circle>
+            <circle cx="20" cy="21" r="1"></circle>
+            <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
+          </svg>
+          <span class="badge-count cart-badge" style="display: none;">0</span>
+        </button>
+
+        <!-- Hamburger Icon (Mobile) -->
+        <button class="hamburger" id="hamburger-btn" aria-expanded="false" aria-label="Toggle Mobile Menu">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- MOBILE NAVIGATION DRAWER -->
+  <div class="mobile-menu" id="mobile-menu" aria-hidden="true">
+    <ul class="mobile-menu-links">
+      <li><a href="index.html" class="mobile-menu-link spa-link">Home</a></li>
+      <li><a href="index.html?category=all" class="mobile-menu-link spa-link">Shop</a></li>
+      <li><a href="#about" class="mobile-menu-link">About</a></li>
+      <li><a href="#newsletter" class="mobile-menu-link">Contact</a></li>
+    </ul>
+    <div style="margin-top: var(--spacing-xl); display: flex; gap: var(--spacing-md);">
+      <button class="btn btn-secondary" id="cart-trigger-mobile" style="padding: 10px 20px;">
+        Cart (<span class="cart-badge">0</span>)
+      </button>
+    </div>
+  </div>
+
+  <!-- MAIN DYNAMIC CONTENT ROUTER -->
+  <main>
+    
+    <!-- VIEW 1: HOME VIEW (Default Landing) -->
+    <div id="home-view" class="view-panel">
+      <!-- Section 1: Hero Header -->
+      <section class="hero-section" id="hero">
+        <div class="container hero-container">
+          <div class="hero-content">
+            <span class="hero-pretitle">Minimal. Curated. Timeless.</span>
+            <h1 class="hero-title">Ethically sourced, aesthetically perfect.</h1>
+            <p class="hero-subtitle">Elevate your living space with our premium pastel collection. Delivered straight from artisanal hubs directly to you.</p>
+            <div class="hero-cta-group">
+              <a href="#shop-grid-section" class="btn btn-primary">Shop Collection</a>
+              <a href="#about" class="btn btn-secondary">Our Story</a>
+            </div>
+          </div>
+          <div class="hero-visual">
+            <div class="visual-blob-bg"></div>
+            <!-- Glassmorphism card mock in hero -->
+            <div class="hero-visual-card">
+              <img src="assets/images/ceramic_vases.png" alt="AURA Ceramic Vases Featured" class="hero-card-img">
+              <div class="hero-card-info">
+                <span>Featured Product</span>
+                <h4>Ceramic Vase Set</h4>
+                <div class="hero-card-price">$64.99 <span class="old-price">$89.99</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section 2: Category filter buttons -->
+      <section class="category-filters-section" id="category-filters-section">
+        <div class="container">
+          <h2 class="text-center" style="margin-bottom: var(--spacing-lg);">Explore Categories</h2>
+          <div class="category-filters" id="category-filters">
+            <button class="filter-btn active" data-category="all">All Items</button>
+            <button class="filter-btn" data-category="home">Home Decor</button>
+            <button class="filter-btn" data-category="fashion">Fashion & Linen</button>
+            <button class="filter-btn" data-category="accessories">Accessories</button>
+            <button class="filter-btn" data-category="beauty">Beauty & Wellness</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section 3: Product Grid Section -->
+      <section class="shop-grid-section" id="shop-grid-section">
+        <div class="container">
+          <div class="product-grid" id="product-grid">
+            <!-- Dynamic product cards render via JS -->
+          </div>
+        </div>
+      </section>
+
+      <!-- Section 4: About / Trust Badges -->
+      <section class="about-trust-section" id="about">
+        <div class="container">
+          <h2 class="text-center" style="margin-bottom: var(--spacing-xl);">Why Choose AURA</h2>
+          <div class="trust-grid">
+            <div class="trust-card">
+              <div class="trust-icon">
+                <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="1" y="3" width="15" height="13"></rect>
+                  <polygon points="16 8 20 8 23 11 23 16 16 16 16 8"></polygon>
+                  <circle cx="5.5" cy="18.5" r="2.5"></circle>
+                  <circle cx="18.5" cy="18.5" r="2.5"></circle>
+                </svg>
+              </div>
+              <h3>Free Shipping</h3>
+              <p>Enjoy free carbon-neutral shipping on all orders over $50. Packaged entirely in recyclable materials.</p>
+            </div>
+            <div class="trust-card">
+              <div class="trust-icon">
+                <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+                </svg>
+              </div>
+              <h3>Sustainable Sourcing</h3>
+              <p>Our catalog is curated from manufacturers dedicated to ethical workplace environments and zero plastic waste.</p>
+            </div>
+            <div class="trust-card">
+              <div class="trust-icon">
+                <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M21.5 2v6h-6M21.34 15.57a10 10 0 1 1-.57-8.38l5.67-5.67"></path>
+                </svg>
+              </div>
+              <h3>30-Day Returns</h3>
+              <p>Not fully in love with the pastel palette? Ship it back within 30 days for a friendly, complete refund.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section 5: Newsletter Signups -->
+      <section class="newsletter-section" id="newsletter">
+        <div class="container">
+          <div class="newsletter-card">
+            <h2>Join the Aura Aesthetic</h2>
+            <p>Subscribe to receive curated interior design logs, drop warnings, and a 10% discount coupon off your first catalog order.</p>
+            <form class="newsletter-form" id="newsletter-form">
+              <input type="email" class="form-input" placeholder="Enter your email address..." required aria-label="Email address">
+              <button type="submit" class="btn btn-primary">Subscribe</button>
+            </form>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- VIEW 2: PRODUCT DETAIL VIEW (Hidden initially, loaded dynamically) -->
+    <div id="product-view" class="view-panel" style="display: none;">
+      <div class="container">
+        <!-- Breadcrumbs Navigation -->
+        <nav aria-label="Breadcrumb">
+          <ul class="breadcrumbs">
+            <li><a href="index.html" class="spa-link">Home</a></li>
+            <li><a href="#">Category</a></li>
+            <li>Product Name</li>
+          </ul>
+        </nav>
+
+        <!-- Product detail dynamic inject root -->
+        <div id="product-detail-content">
+          <!-- Populated by JS -->
+        </div>
+      </div>
+    </div>
+
+  </main>
+
+  <!-- REUSABLE FOOTER -->
+  <footer class="footer" id="main-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-col">
+          <h4 style="font-weight: 700; letter-spacing: 0.1em;">AURA</h4>
+          <p style="margin-top: var(--spacing-sm); font-size: 0.9rem;">Curating the finest pastel dropshipping wares, balancing ethical manufacturers with premium, aesthetic simplicity.</p>
+          <div class="social-links">
+            <a href="https://instagram.com" target="_blank" class="social-btn" aria-label="Instagram">
+              <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line></svg>
+            </a>
+            <a href="https://pinterest.com" target="_blank" class="social-btn" aria-label="Pinterest">
+              <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 22s-2-5.5-2-8.5c0-4.42 3.58-8 8-8s8 3.58 8 8c0 4.88-2.62 9-6.5 9-1.2 0-2.34-.41-3.23-1.12L12 21M9.5 9.5c.88.88 2.22.88 3.1 0"></path></svg>
+            </a>
+            <a href="https://tiktok.com" target="_blank" class="social-btn" aria-label="TikTok">
+              <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 12a4 4 0 1 0 4 4V4a5 5 0 0 0 5 5"></path></svg>
+            </a>
+          </div>
+        </div>
+        <div class="footer-col">
+          <h4>Shop Links</h4>
+          <ul>
+            <li><a href="index.html?category=home" class="spa-link">Home Decor</a></li>
+            <li><a href="index.html?category=fashion" class="spa-link">Fashion Linen</a></li>
+            <li><a href="index.html?category=accessories" class="spa-link">Accessories</a></li>
+            <li><a href="index.html?category=beauty" class="spa-link">Beauty & Cosmetics</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Information</h4>
+          <ul>
+            <li><a href="#about">About Our Sourcing</a></li>
+            <li><a href="#about">Carbon-Neutral Shipping</a></li>
+            <li><a href="#about">Fair Trade Practices</a></li>
+            <li><a href="#newsletter">Join the Network</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Support</h4>
+          <ul>
+            <li><a href="#about">30-Day Returns Policy</a></li>
+            <li><a href="#about">Fulfillment Tracking</a></li>
+            <li><a href="#newsletter">Contact Customer Care</a></li>
+            <li><a href="#about">FAQ Help Desk</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <div class="copyright">
+          &copy; 2026 AURA Minimal Store. All rights reserved. Made for aesthetic spaces.
+        </div>
+        <div class="payment-methods" aria-label="Accepted payment methods">
+          <!-- Visual labels represent payment gateway integrations -->
+          <span style="font-size: 0.8rem; letter-spacing: 0.05em; font-weight: 500;">SECURED BY STRIPE / APPLE PAY / GOOGLE PAY</span>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- CART SIDE DRAWER OVERLAY -->
+  <div class="cart-drawer-overlay" id="cart-drawer-overlay" aria-hidden="true">
+    <aside class="cart-drawer" role="dialog" aria-modal="true" aria-labelledby="cart-title-heading">
+      <div class="cart-header">
+        <h3 class="cart-title" id="cart-title-heading">
+          <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="9" cy="21" r="1"></circle>
+            <circle cx="20" cy="21" r="1"></circle>
+            <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
+          </svg>
+          Your Cart
+        </h3>
+        <button class="cart-close-btn" id="cart-close" aria-label="Close cart">✕</button>
+      </div>
+
+      <!-- Free Shipping Tracker -->
+      <div class="shipping-tracker-wrapper" style="padding: var(--spacing-sm) var(--spacing-md); border-bottom: 1px solid var(--color-border); background-color: var(--color-bg-offset);">
+        <div id="shipping-progress-text" style="font-size: 0.8rem; font-weight: 500; margin-bottom: 6px; color: var(--color-text-primary);">Add items to get free shipping</div>
+        <div class="shipping-progress-bar" style="width: 100%; height: 6px; border-radius: 3px; background-color: var(--color-border); overflow: hidden;">
+          <div id="shipping-progress-fill" style="width: 0%; height: 100%; background-color: var(--color-rose); transition: width var(--transition-normal);"></div>
+        </div>
+      </div>
+
+      <!-- Dynamic Items Container -->
+      <div class="cart-items-container" id="cart-items-container">
+        <!-- Rendered by JS -->
+      </div>
+
+      <!-- Summary panel -->
+      <div class="cart-summary">
+        <div class="summary-row">
+          <span>Subtotal</span>
+          <span id="cart-subtotal">$0.00</span>
+        </div>
+        <div class="summary-row">
+          <span>Eco Shipping</span>
+          <span id="cart-shipping">$0.00</span>
+        </div>
+        <div class="summary-row">
+          <span>Estimated Taxes (10%)</span>
+          <span id="cart-tax">$0.00</span>
+        </div>
+        <div class="summary-row total">
+          <span>Grand Total</span>
+          <span class="price-current" id="cart-total">$0.00</span>
+        </div>
+        <button class="btn btn-primary btn-full" id="checkout-btn" style="margin-top: var(--spacing-xs);" disabled>
+          Proceed to Checkout
+        </button>
+        <button class="btn btn-secondary btn-full" onclick="UI.toggleCartDrawer(false); return false;" style="font-size: 0.85rem; padding: 10px 0;">
+          Continue Shopping
+        </button>
+      </div>
+    </aside>
+  </div>
+
+  <!-- Javascript Modules -->
+  <script src="js/products.js"></script>
+  <script src="js/cart.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
